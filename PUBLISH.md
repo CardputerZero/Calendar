@@ -1,60 +1,40 @@
-# Application Store Publish Record
+# Calendar publication record
 
-Keep this file in the application project root. Update it when package
-metadata, listing copy, assets, privacy choices, or submission status changes.
-
-Portal: <https://dev.cardputer.cc/#/upload>
+Updated: 2026-11-25T23:00:01+08:00
 
 ## Package
 
-- Debian package path: `artifacts/calendar_0.1.4-m5stack1_arm64.deb`
-- Package: `calendar`
-- Version: `0.1.4`
-- Architecture: `arm64`
-- Maintainer: `Zhu Zhe <zhuzhe1983@gmail.com>`
-- APPLaunch desktop path: `usr/share/APPLaunch/applications/calendar.desktop`
-- Executable path: `usr/share/APPLaunch/bin/M5CardputerZero-Calendar`
-
-## Source and Ownership
-
-- Public source repository: `https://github.com/CardputerZero/Calendar`
-- Expected GitHub uploader/owner: `CardputerZero`
-- Hide uploader email: `true`
+- Package: `calendar`; version: `0.1.5-m5stack1`; architecture: `arm64`.
+- File: `artifacts/publish-20261125/calendar_0.1.5-m5stack1_arm64.deb`.
+- SHA-256: `f41f053a16903408d234f7cb8508a73b1d1feb7acf8a068de050e5431d46998a`.
+- Executable SHA-256: `f58ee8188595445095048b147971e6ae96191da3f42fb007f53b502e9fe5749a` (unchanged from the existing 0.1.5 device build).
+- Maintainer: `Zhu Zhe <1917345+zhuzhe1983@users.noreply.github.com>`.
+- APPLaunch entry: `usr/share/APPLaunch/applications/calendar.desktop`.
+- Executable: `usr/share/APPLaunch/bin/M5CardputerZero-Calendar`.
+- Repacked with root ownership, matching full Debian version, and discovered runtime dependencies. No system service is included.
+- Existing uncommitted calendar implementation changes have been preserved.
 
 ## Listing
 
-- Application name: `Calendar`
-- One-line summary (maximum 80 characters): `Compact calendar with ICS sync, lunar dates, regional holidays, and almanac.`
-- Description: `CardputerZero calendar with ICS subscriptions, lunar details, and multilingual UI.`
-- Categories (maximum 6): `Productivity, Calendar`
+- Public source: <https://github.com/CardputerZero/Calendar>.
+- Uploader: `zhuzhe1983`; author: `Zhu Zhe`; license: `MIT`; hide email: `true`.
+- Categories: `System Tools`, `Lifestyle`.
+- Share code: `CALE`; historical UUID: `ff2ee91e-c334-5a5d-8b91-725c59c08294`.
+- Summary: Compact calendar with ICS sync, lunar dates, regional holidays, and almanac.
+- Description and localized copy: see `app-builder.json`.
+- Permissions: network true; camera, microphone, IMU, additional hardware, background service, external display all false.
+- Icon: `share/images/calendar.png`, 256 × 256.
+- Screenshots: `store/screenshots/calendar-status-320x170.png`, `store/screenshots/calendar-subscriptions-zh-320x170.png`, `store/screenshots/calendar-source-edit-zh-320x170.png`, `store/screenshots/calendar-status-20260825-055239-320x170.png`. All are clean 320 × 170 PNGs and have been visually checked for private content.
 
-## Assets
+## History and review
 
-- 256 x 256 source icon: `share/images/calendar.png`
-- Icon packaged in `.deb`: `usr/share/APPLaunch/share/images/calendar.png`
-- Screenshot 1 (320 x 170): `store/screenshots/calendar-month-zh-320x170.png`
-- Screenshot 2 (320 x 170): `store/screenshots/calendar-subscriptions-zh-320x170.png`
-- Screenshot 3 (320 x 170): `store/screenshots/calendar-source-edit-zh-320x170.png`
-- Screenshot 4 (320 x 170): `store/screenshots/calendar-manager-zh-320x170.png`
-- Optional screenshot 5 (portal supports up to 6): TODO
-- Optional screenshot 6 (portal supports up to 6): TODO
-
-## Preflight
-
-- [x] `.deb` exists and can be parsed.
-- [x] Control fields contain Package, Version, Architecture, and Maintainer.
-- [x] Architecture is appropriate for the package (`arm64` for native binaries).
-- [x] APPLaunch `.desktop`, executable, and PNG icon exist inside the package.
-- [ ] Package name ownership and update version are valid.
-- [x] Listing copy and categories have been reviewed.
-- [x] Four clean 320 x 170 baseline screenshots exist.
-- [x] No credentials, tokens, or private server details are embedded.
-- [ ] The user explicitly approved external submission.
-
-## Submission Result
-
-- Status: `not submitted`
-- Submitted at: TODO
-- Portal message: TODO
-- Actions URL: TODO
-- Tracking or pull-request URL: TODO
+- Prior release: <https://github.com/CardputerZero/packages/pull/135>, 0.1.5, merged 2026-08-24.
+- The store deliberately removed all applications on 2026-10-12 (commit `e107f92bdd39984f6cd872254e6ad505f2b9c0f6`) to restart submission and review. This submission therefore needs fresh maintainer review and a physical-device video showing launch, use and exit.
+- Historical first publication: `2026-05-14T23:16:38+08:00`; share code and UUID recovered from the previously accepted store metadata.
+- User explicitly requested submission in this conversation.
+- Local strict package/listing preflight: passed.
+- Official CLI/server-policy preflight: passed.
+- Real-device installation/launch: passed; backup `/home/pi/calendar-backups/20261125-225923`. Installed executable checksum matches; all ldd libraries resolved. Verified English, Simplified Chinese and Japanese framebuffer rendering, date navigation, manager, short Esc back and long Esc clean exit. APPLaunch user service restored active.
+- Submit route: official AppBuilder Python `czdev`, revision `042356c579d728d684eccb68ed9f8669a32822bc`; task-local copy also carries the historical UUID and first publication date through its source metadata loader.
+- Publish PR: <https://github.com/CardputerZero/packages/pull/836>, head `2434f981039201fcb691071df2d89c8fbf8d4729`; capture and validate jobs completed successfully, but the bot explicitly reports `Validation skipped` for this same-repository maintainer PR. That job is not evidence of a full third-party policy run; strict local checks and the CLI store-policy precheck passed. Open, awaiting real-device video and maintainer review.
+- Physical-device video: pending.
