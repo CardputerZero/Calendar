@@ -38,3 +38,18 @@ Updated: 2026-11-25T23:00:01+08:00
 - Submit route: official AppBuilder Python `czdev`, revision `042356c579d728d684eccb68ed9f8669a32822bc`; task-local copy also carries the historical UUID and first publication date through its source metadata loader.
 - Publish PR: <https://github.com/CardputerZero/packages/pull/836>, head `2434f981039201fcb691071df2d89c8fbf8d4729`; capture and validate jobs completed successfully, but the bot explicitly reports `Validation skipped` for this same-repository maintainer PR. That job is not evidence of a full third-party policy run; strict local checks and the CLI store-policy precheck passed. Open, awaiting real-device video and maintainer review.
 - Physical-device video: pending.
+
+## Reinstalled device check — 2026-11-27
+
+The frozen `0.1.5-m5stack1` submission was installed on the reflashed
+CardputerZero. Its package and installed executable SHA-256 values match
+the release above. The application launched through APPLaunch as UID1000;
+the actual 320×170 framebuffer showed the calendar month and management
+pages. Short Esc returned and long Esc exited to the active user launcher.
+This was a startup/input smoke check, without configuring subscriptions or
+claiming calendar-sync acceptance.
+
+The pre-install backup is `/home/pi/three-app-backups/20261127T123022Z`.
+The new image had no previous Calendar package or configuration. Existing
+uncommitted calendar implementation work remains separate from this source
+synchronization; it has not been discarded or silently released.
