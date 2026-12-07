@@ -1,18 +1,22 @@
 # Calendar publication record
 
-Updated: 2026-11-25T23:00:01+08:00
+Updated: 2026-12-07T21:42:00+08:00
 
 ## Package
 
-- Package: `calendar`; version: `0.1.5-m5stack1`; architecture: `arm64`.
-- File: `artifacts/publish-20261125/calendar_0.1.5-m5stack1_arm64.deb`.
-- SHA-256: `f41f053a16903408d234f7cb8508a73b1d1feb7acf8a068de050e5431d46998a`.
-- Executable SHA-256: `f58ee8188595445095048b147971e6ae96191da3f42fb007f53b502e9fe5749a` (unchanged from the existing 0.1.5 device build).
+- Package: `cardputerzero-calendar` (renamed from `calendar` to avoid colliding with Debian's `calendar` package `12.1.8` / `12.1.8+b1` from `bsdmainutils`, fixing <https://github.com/CardputerZero/cardputerzero.github.io/discussions/82>).
+- Version: `0.1.6-m5stack1`; architecture: `arm64`.
+- File: `artifacts/publish-20261207/cardputerzero-calendar_0.1.6-m5stack1_arm64.deb` (`721452` bytes).
+- Package SHA-256: `bdd8894baebb87be21e0f441a29f7de25c40c3a1c618b50630e972ec25c56529`.
+- Executable SHA-256: `f58ee8188595445095048b147971e6ae96191da3f42fb007f53b502e9fe5749a` (unchanged from the verified 0.1.5 device build).
 - Maintainer: `Zhu Zhe <1917345+zhuzhe1983@users.noreply.github.com>`.
 - APPLaunch entry: `usr/share/APPLaunch/applications/calendar.desktop`.
 - Executable: `usr/share/APPLaunch/bin/M5CardputerZero-Calendar`.
-- Repacked with root ownership, matching full Debian version, and discovered runtime dependencies. No system service is included.
-- Existing uncommitted calendar implementation changes have been preserved.
+- Icon in `.deb`: `usr/share/APPLaunch/share/images/calendar.png`.
+- Transition relationships: `Replaces: calendar (<< 1.0)` and `Conflicts: calendar (<< 1.0)` so `dpkg` cleanly replaces prior CardputerZero `calendar` (`0.1.x`) installs while coexisting harmlessly with Debian's BSD `calendar` (`12.1.8` / `12.1.8+b1`).
+- Repacked with `dpkg-deb -Zxz --root-owner-group`, `Installed-Size: 3076`, matching full Debian version, and discovered runtime dependencies. No system service is included.
+- Buffer asset: <https://github.com/zhuzhe1983/packages/releases/download/czdev-buffer/cardputerzero-calendar_0.1.6-m5stack1_arm64.deb> (`721452` bytes, SHA-256 `bdd8894baebb87be21e0f441a29f7de25c40c3a1c618b50630e972ec25c56529`).
+- Existing uncommitted calendar implementation changes in `main/` have been preserved untouched.
 
 ## Listing
 
@@ -53,3 +57,16 @@ The pre-install backup is `/home/pi/three-app-backups/20261127T123022Z`.
 The new image had no previous Calendar package or configuration. Existing
 uncommitted calendar implementation work remains separate from this source
 synchronization; it has not been discarded or silently released.
+
+## Debian package rename fix — 2026-12-07
+
+- Reported issue: <https://github.com/CardputerZero/cardputerzero.github.io/discussions/82> — Debian Bookworm/Trixie (Raspberry Pi OS) ships a BSD reminder package named `calendar` (`12.1.8` / `12.1.8+b1` from `bsdmainutils`). Running `apt upgrade` or **Updoit** upgraded CardputerZero's `calendar` (`0.1.5-m5stack1`) to Debian's `12.1.8+b1`, removing `/usr/share/APPLaunch/bin/M5CardputerZero-Calendar` and `/usr/share/APPLaunch/applications/calendar.desktop`.
+- Fix: renamed Debian package to `cardputerzero-calendar` (`0.1.6-m5stack1`, `arm64`), added `Replaces: calendar (<< 1.0)` and `Conflicts: calendar (<< 1.0)`, and withdrew `pool/main/calendar/` in the same submission while preserving `title: "Calendar"`, `share_code: "CALE"`, `uuid: "ff2ee91e-c334-5a5d-8b91-725c59c08294"`, `published_at: "2026-05-14T23:16:38+08:00"`, icon, and screenshots.
+- Binary reused unchanged: `M5CardputerZero-Calendar` SHA-256 `f58ee8188595445095048b147971e6ae96191da3f42fb007f53b502e9fe5749a` (exact binary verified on physical hardware in PR #836 and the 2026-11-27 reflashed device check). Physical device `192.168.199.179` was unreachable during this repack; isolated `dpkg --install` tests verified all three scenarios: replacing old `calendar` (`0.1.5-m5stack1`), installing alongside Debian `calendar` (`12.1.8+b1`), and installing Debian `calendar` (`12.1.8+b1`) after upgrading from `0.1.5-m5stack1`.
+- Preflight: `prepublish_check.py` (`PASS`), upstream `install_path_policy.py` (`PASS`), upstream `store_meta_policy.py` (`0 errors, 0 warnings`), and local `catalog_cleanup.py plan` (`cardputerzero-calendar` active, `calendar_0.1.5-m5stack1_arm64.deb` withdrawn).
+- Submit route: contributor fork `zhuzhe1983/packages:publish/cardputerzero-calendar-0.1.6-m5stack1` (`912c01de9ebbb38e5c5e0f4ea628dbd48db3a10d`) → `CardputerZero/packages:main`.
+- Publish PR: <https://github.com/CardputerZero/packages/pull/1393> (`OPEN`, awaiting maintainer review/merge because `cardputerzero-calendar` is a new package name; includes the physical-device video from PR #836).
+- Actions runs:
+  - Validate Package PR (`SUCCESS`): <https://github.com/CardputerZero/packages/actions/runs/47833424954>
+  - Comment Package Validation (`SUCCESS`, `## ✅ Package Validation Passed`, 0 errors, 0 warnings): <https://github.com/CardputerZero/packages/actions/runs/47833505427>
+- Status: `validated PR open — awaiting maintainer merge and catalog deployment`.

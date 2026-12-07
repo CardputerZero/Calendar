@@ -1,8 +1,8 @@
 {
   "name": "Calendar",
-  "package": "calendar",
-  "package_name": "calendar",
-  "version": "0.1.5-m5stack1",
+  "package": "cardputerzero-calendar",
+  "package_name": "cardputerzero-calendar",
+  "version": "0.1.6-m5stack1",
   "app_name": "Calendar",
   "bin_name": "M5CardputerZero-Calendar",
   "description": "CardputerZero calendar with ICS subscriptions, lunar details, and multilingual UI.",
